@@ -2,30 +2,144 @@
   "$schema": "https://opencode.ai/config.json",
   "autoshare": false,
   "autoupdate": true,
-  "enabled_providers": [
-    "anthropic",
-    "openai",
-    "github-copilot"
+  "model": "claude-agent/opus",
+  "default_agent": "main",
+  "experimental": {
+    "subagent_depth": 2
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "anthropic",
+      "effect": "allow"
+    },
+    {
+      "action": "provider.use",
+      "resource": "claude",
+      "effect": "allow"
+    },
+    {
+      "action": "provider.use",
+      "resource": "openai",
+      "effect": "allow"
+    },
+    {
+      "action": "provider.use",
+      "resource": "opencode",
+      "effect": "allow"
+    },
+    {
+      "action": "provider.use",
+      "resource": "opencode-go",
+      "effect": "allow"
+    },
+    {
+      "action": "provider.use",
+      "resource": "claude-agent",
+      "effect": "allow"
+    }
   ],
-  "mcp": {
-    "linear": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "mcp-remote",
-        "https://mcp.linear.app/sse"
-      ],
-      "enabled": true
+  "providers": {
+    "opencode": {
+      "models": {
+        "gemini-4-neon": { "disabled": true },
+        "gpt-6.2-sol": { "disabled": true },
+        "gpt-6.2-astra": { "disabled": true },
+        "muse-ember-1.0": { "disabled": true },
+        "claude-fable-5-2": { "disabled": true },
+        "kimi-k3.1-pro": { "disabled": true },
+        "deepseek-v4.1-flash": { "disabled": true },
+        "claude-haiku-5-5": { "disabled": true },
+        "mistral-large-4": { "disabled": true },
+        "claude-sonnet-5-5": { "disabled": true },
+        "claude-opus-5-5": { "disabled": true },
+        "gpt-6-luna": { "disabled": true },
+        "grok-4.7": { "disabled": true },
+        "gemini-3.8-flash": { "disabled": true },
+        "qwen3.8-flash": { "disabled": true },
+        "glm-5.3-flash": { "disabled": true },
+        "glm-5.3": { "disabled": true },
+        "gemini-3.5-flash-lite": { "disabled": true },
+        "kimi-k3": { "disabled": true },
+        "gpt-5.6-terra": { "disabled": true },
+        "kimi-k2.7-code": { "disabled": true },
+        "minimax-m3": { "disabled": true },
+        "deepseek-v4-pro": { "disabled": true },
+        "gpt-5.5": { "disabled": true },
+        "gpt-5.5-pro": { "disabled": true },
+        "grok-build-0.1": { "disabled": true },
+        "gpt-5.4-nano": { "disabled": true },
+        "gpt-5.4-mini": { "disabled": true },
+        "gpt-5.3-codex-spark": { "disabled": true },
+        "gpt-5.3-codex": { "disabled": true }
+      }
     }
   },
-  "plugin": [
-    [
-      "@plannotator/opencode@latest",
-      {
+  "mcp": {
+    "servers": {
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp"
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp",
+        "oauth": {}
+      },
+      "rex": {
+        "type": "remote",
+        "url": "https://www.superlogical.com/rex/community-mcp"
+      },
+      "slack": {
+        "type": "remote",
+        "url": "https://mcp.slack.com/mcp",
+        "oauth": {
+          "client_id": "<SLACK_CLIENT_ID>",
+          "scope": "chat:write channels:history groups:history channels:read groups:read search:read.public users:read",
+          "redirect_uri": "http://localhost:19876/callback"
+        }
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/jonlinkens/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/jonlinkens",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "package": "@plannotator/opencode@latest",
+      "options": {
         "workflow": "manual"
       }
-    ]
+    },
+    "@wakatime/opencode-wakatime",
+    {
+      "package": "@jonlinkens/opencode-slack-feedback",
+      "options": {
+        "channel": "<SLACK_CHANNEL_ID>"
+      }
+    },
+    {
+      "package": "@jonlinkens/opencode-slack-agent",
+      "options": {
+        "allowedUsers": [
+          "<SLACK_USER_ID>"
+        ]
+      }
+    }
   ],
   "lsp": true,
   "formatter": true
